@@ -5,7 +5,7 @@ const PageOferente = ({ children }: { children: React.ReactNode }) => {
     return (
         <div style={{ backgroundColor: '#080f15', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
             <NavbarOferente />
-            <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <main style={{ flex: 1 }}>
                 {children}
             </main>
             <Footer />

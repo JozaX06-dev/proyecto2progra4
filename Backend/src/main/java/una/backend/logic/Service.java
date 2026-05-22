@@ -431,4 +431,7 @@ public class Service {
         if (rol.equals("admin")) return "Administrador";
         return "";
     }
+    public boolean correoExiste(String correo) {
+        return usuarioRepository.findByCorreo(correo).isPresent();
+    }
 }

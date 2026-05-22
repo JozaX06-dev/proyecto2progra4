@@ -27,4 +27,5 @@ public class AuthController {
         String token = jwtService.generarToken(usuario.getCorreo(), rol);
         return ResponseEntity.ok(new LoginResponse(token, rol, nombre));
     }
+
 }

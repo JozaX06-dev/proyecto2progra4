@@ -6,6 +6,10 @@ import Login from './pages/menuPublico/Login';
 import RegistroEmpresa from './pages/menuPublico/RegistroEmpresa';
 import RegistroOferente from './pages/menuPublico/RegistroOferente';
 import MenuOferente from './pages/oferente/MenuOferente';
+import MisHabilidades from './pages/oferente/MisHabilidades';
+import MiCV from './pages/oferente/MiCV';
+import RutaProtegida from './components/ProtectedRoute';
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
     return (
@@ -16,7 +20,9 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/registro/empresa" element={<RegistroEmpresa />} />
                 <Route path="/registro/oferente" element={<RegistroOferente />} />
-                <Route path="/oferente/dashboard" element={<MenuOferente />} />
+                <Route path="/oferente/dashboard" element={<ProtectedRoute><MenuOferente /></ProtectedRoute>} />
+                <Route path="/oferente/misHabilidades" element={<ProtectedRoute><MisHabilidades /></ProtectedRoute>} />
+                <Route path="/oferente/miCV" element={<ProtectedRoute><MiCV /></ProtectedRoute>} />
             </Routes>
         </BrowserRouter>
     );

@@ -1,8 +1,11 @@
 import Page from '../../components/layout/Page';
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useLocation } from 'react-router-dom';
 
 const Login = () => {
+    const location = useLocation();
+    const mensaje = (location.state as any)?.mensaje;
     const navigate = useNavigate();
     const [form, setForm] = useState({ correo: '', clave: '' });
     const [error, setError] = useState(false);
@@ -57,6 +60,11 @@ const Login = () => {
                                     Ingresar
                                 </button>
                             </div>
+                            {mensaje && (
+                                <div className="alert alert-warning mt-3" role="alert">
+                                    {mensaje}
+                                </div>
+                            )}
                             {error && (
                                 <div className="alert alert-danger mt-3" role="alert">
                                     Correo o contraseña incorrectos.

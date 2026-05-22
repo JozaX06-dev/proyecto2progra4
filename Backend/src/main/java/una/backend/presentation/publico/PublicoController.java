@@ -32,13 +32,17 @@ public class PublicoController {
 
     @PostMapping("/registroOferente")
     public ResponseEntity<?> procesarRegistroOferente(@RequestBody Map<String, String> body) {
+        if (service.correoExiste(body.get("correo")))
+            return ResponseEntity.status(409).body("El correo ya está registrado");
         Nacionalidad nacionalidad = service.nacionalidadFindById(body.get("nacionalidadIso"));
         service.registrarOferente(body.get("correo"), body.get("identificacion"), body.get("nombre"), body.get("apellido"), nacionalidad, body.get("telefono"), body.get("lugarResidencia"));
         return ResponseEntity.ok("Oferente registrado");
     }
 
     @PostMapping("/registroEmpresa")
-    public ResponseEntity<?> procesarRegistroEmpresa(@RequestBody Map<String, String> body){
+    public ResponseEntity<?> procesarRegistroEmpresa(@RequestBody Map<String, String> body) {
+        if (service.correoExiste(body.get("correo")))
+            return ResponseEntity.status(409).body("El correo ya está registrado");
         service.registrarEmpresa(body.get("nombre"), body.get("correo"), body.get("localizacion"), body.get("telefono"), body.get("descripcion"));
         return ResponseEntity.ok("Empresa registrada");
     }
